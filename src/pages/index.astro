@@ -5,6 +5,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 const projects = [
   {
     title: "Kronos",
+    label: "a ringed planet",
     year: 2025,
     language: "C",
     status: "Beta",
@@ -13,6 +14,7 @@ const projects = [
   },
   {
     title: "Fleet",
+    label: "a paper plane above clouds",
     year: 2026,
     language: "Go",
     status: "Pre-release beta",
@@ -21,6 +23,7 @@ const projects = [
   },
   {
     title: "Vario",
+    label: "layered waveforms",
     year: 2026,
     language: "Go",
     status: "Public beta",
@@ -29,6 +32,7 @@ const projects = [
   },
   {
     title: "Finesse",
+    label: "a rising staircase",
     year: 2026,
     language: "TypeScript",
     description:
@@ -36,6 +40,7 @@ const projects = [
   },
   {
     title: "One Beep",
+    label: "echoes growing into a musical note",
     year: 2026,
     language: "JavaScript",
     repository: "one-beep",
@@ -43,9 +48,36 @@ const projects = [
       "Play a single beep made from a short sine wave. Then hear how millions of copies of that beep add up to entire songs.",
   },
 ];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Projects by Naveed Ali Anwar",
+  url: "https://nedanwr.dev/",
+  author: { "@type": "Person", name: "Naveed Ali Anwar", url: "https://naveedalianwar.com" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: projects.map((project, index) => {
+      const slug = project.title.toLowerCase().replaceAll(" ", "");
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          description: project.description.replaceAll("\u00a0", " "),
+          url: `https://${slug}.nedanwr.dev`,
+          codeRepository: `https://github.com/nedanwr/${project.repository ?? slug}`,
+          programmingLanguage: project.language,
+        },
+      };
+    }),
+  },
+};
 ---
 
 <Layout>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   <header class="masthead">
     <div class="author">Naveed Ali Anwar</div>
     <a href="https://naveedalianwar.com">

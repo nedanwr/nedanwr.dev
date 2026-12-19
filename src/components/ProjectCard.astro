@@ -5,10 +5,11 @@ interface Props {
   language: string;
   status?: string;
   repository?: string;
+  label: string;
   description: string;
 }
 
-const { title, year, language, status, description } = Astro.props;
+const { title, year, language, status, label, description } = Astro.props;
 const slug = title.toLowerCase().replaceAll(" ", "");
 const repository = Astro.props.repository ?? slug;
 const website = `https://${slug}.nedanwr.dev`;
@@ -16,7 +17,7 @@ const website = `https://${slug}.nedanwr.dev`;
 
 <article class={slug} aria-labelledby={slug}>
   <a class="disk" href={website} aria-label={`Visit ${title}`} tabindex="-1">
-    <img src={`/${slug}.webp`} alt="" width="800" height="848" />
+    <img src={`/${slug}.webp`} alt={`${title} floppy disk with ${label} on its label`} width="800" height="848" />
   </a>
   <header>
     <div class="name">

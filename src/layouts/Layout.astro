@@ -1,16 +1,19 @@
 ---
+import "../styles/global.css";
+
 interface Props {
   title?: string;
   description?: string;
 }
 
 const {
-  title = "Naveed Ali Anwar — Projects",
-  description = "A curated collection of my projects and experiments",
+  title = "Projects by Naveed Ali Anwar",
+  description = "Software by Naveed Ali Anwar: the Kronos programming language, Fleet for coding agents across machines, Vario for AI observability, Finesse and One Beep.",
 } = Astro.props;
 
-const siteUrl = "https://nedanwr.dev";
-const ogImage = `${siteUrl}/og.png`;
+const siteUrl = "https://nedanwr.dev/";
+const ogImage = `${siteUrl}projects.jpg`;
+const ogAlt = "Five illustrated floppy disks for Kronos, Fleet, Vario, Finesse and One Beep";
 ---
 
 <!doctype html>
@@ -19,42 +22,39 @@ const ogImage = `${siteUrl}/og.png`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicon -->
+    <link rel="preload" href="/onest.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Primary Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content="Naveed Ali Anwar" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#17161f" />
 
-    <!-- Canonical -->
     <link rel="canonical" href={siteUrl} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={siteUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:site_name" content="Naveed Ali Anwar" />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={siteUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
-    <!-- Robots -->
     <meta name="robots" content="index, follow" />
 
-    <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://analytics.nedanwr.dev/js/pa-8WuELmehWxTVJoOZb30XP.js"></script>
     <script is:inline>
       window.plausible =
@@ -68,7 +68,7 @@ const ogImage = `${siteUrl}/og.png`;
           plausible.o = i || {};
         };
       plausible.init();
-  </script>
+    </script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -79,7 +79,3 @@ const ogImage = `${siteUrl}/og.png`;
     </script>
   </body>
 </html>
-
-<style is:global>
-  @import "../styles/global.css";
-</style>

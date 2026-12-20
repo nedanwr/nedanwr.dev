@@ -2,129 +2,115 @@
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 
-// Your extended projects list
 const projects = [
   {
     title: "Kronos",
+    label: "a ringed planet",
+    year: 2025,
+    language: "C",
+    status: "Beta",
     description:
-      "A complete programming language with bytecode VM, garbage collector, and LSP. Human-readable syntax inspired by Python and Ruby.",
-    year: "2025",
-    tags: ["C", "VM", "GC", "LSP"],
-    website: "https://kronos.nedanwr.dev",
-    github: "https://github.com/nedanwr/kronos",
+      "A programming language with readable syntax inspired by Python and Ruby. It includes a bytecode VM, garbage collector and language server.",
   },
   {
-    title: "ForgeKit",
+    title: "Fleet",
+    label: "a paper plane above clouds",
+    year: 2026,
+    language: "Go",
+    status: "Pre-release beta",
     description:
-      "A blazing-fast CLI toolkit for file conversions. Built in Rust for performance, safety, and zero-cost abstractions.",
-    year: "2025",
-    tags: ["Rust", "CLI"],
-    website: "https://forgekit.nedanwr.dev",
-    github: "https://github.com/nedanwr/forgekit",
+      "A self-hosted control plane that lets your coding agent run commands and sync projects across your machines over MCP and Tailscale.",
+  },
+  {
+    title: "Vario",
+    label: "layered waveforms",
+    year: 2026,
+    language: "Go",
+    status: "Public beta",
+    description:
+      "A CLI that sends conversations, tool activity and per-turn token usage from Claude Code, Codex and T3 Code to your own ClickHouse database.",
   },
   {
     title: "Finesse",
+    label: "a rising staircase",
+    year: 2026,
+    language: "TypeScript",
     description:
-      "A loan, mortgage, and investment calculator in one place. No ads, no sign-up, no clutter—just the numbers and charts you need, with CSV/Excel export and print.",
-    year: "2026",
-    tags: ["TypeScript", "Finance", "Calculator"],
-    website: "https://finesse.nedanwr.dev",
-    github: "https://github.com/nedanwr/finesse",
+      "Calculate loans, mortgages and investments. View charts, print your results or export them to CSV or Excel. No ads or\u00a0sign-up.",
+  },
+  {
+    title: "One Beep",
+    label: "echoes growing into a musical note",
+    year: 2026,
+    language: "JavaScript",
+    repository: "one-beep",
+    description:
+      "Play a single beep made from a short sine wave. Then hear how millions of copies of that beep add up to entire songs.",
   },
 ];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Projects by Naveed Ali Anwar",
+  url: "https://nedanwr.dev/",
+  author: { "@type": "Person", name: "Naveed Ali Anwar", url: "https://naveedalianwar.com" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: projects.map((project, index) => {
+      const slug = project.title.toLowerCase().replaceAll(" ", "");
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          description: project.description.replaceAll("\u00a0", " "),
+          url: `https://${slug}.nedanwr.dev`,
+          codeRepository: `https://github.com/nedanwr/${project.repository ?? slug}`,
+          programmingLanguage: project.language,
+        },
+      };
+    }),
+  },
+};
 ---
 
-<Layout title="Projects — Naveed Ali Anwar" description="A complete list of my projects and experiments">
-  <main id="main-content" class="main">
-    <header class="page-header">
-      <a href="https://naveedalianwar.com" class="back-link animate-fade-in">
-        <span class="arrow">←</span>
-        <span>Back to portfolio</span>
-      </a>
-      <h1 class="page-title animate-fade-up delay-1 font-display">Projects</h1>
-      <p class="page-description animate-fade-up delay-2">
-        Things I've built, what I'm working on, and what's coming next.
-      </p>
-    </header>
-
-    <section class="projects-section">
-      <div class="projects-grid">
-        {projects.map((project, index) => (
-          <ProjectCard {...project} index={index} />
-        ))}
-      </div>
-    </section>
+<Layout>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  <header class="masthead">
+    <div class="author">Naveed Ali Anwar</div>
+    <a href="https://naveedalianwar.com">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 18v-4a5 5 0 0 0-5-5H4m5-5L4 9l5 5" />
+      </svg>
+      Portfolio
+    </a>
+  </header>
+  <main id="main-content">
+    <div class="heading">
+      <h1>Projects</h1>
+      <fieldset>
+        <legend class="sr-only">Project view</legend>
+        <label title="Grid view">
+          <input type="radio" name="view" value="grid" aria-label="Grid view" checked />
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="2" width="7" height="7" rx="1.4" />
+            <rect x="11" y="2" width="7" height="7" rx="1.4" />
+            <rect x="2" y="11" width="7" height="7" rx="1.4" />
+            <rect x="11" y="11" width="7" height="7" rx="1.4" />
+          </svg>
+        </label>
+        <label title="List view">
+          <input type="radio" name="view" value="list" aria-label="List view" />
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 4h.5M8 4h9M3 10h.5M8 10h9M3 16h.5M8 16h9" />
+          </svg>
+        </label>
+      </fieldset>
+    </div>
+    <div class="projects">
+      {projects.map((project) => <ProjectCard {...project} />)}
+    </div>
   </main>
 </Layout>
-
-<style>
-  .main {
-    min-height: 100dvh;
-    padding: 3rem 2rem 10rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  .page-header {
-    margin-bottom: 4rem;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--color-fg-muted);
-    text-decoration: none;
-    margin-bottom: 2rem;
-    transition: color var(--duration-fast) var(--ease-out-expo),
-                gap var(--duration-normal) var(--ease-out-expo);
-  }
-
-  .back-link:hover {
-    color: var(--color-accent);
-    gap: 0.75rem;
-  }
-
-  .back-link .arrow {
-    transition: transform var(--duration-normal) var(--ease-out-expo);
-  }
-
-  .back-link:hover .arrow {
-    transform: translateX(-2px);
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 400;
-    margin: 0 0 1rem 0;
-    color: var(--color-fg);
-  }
-
-  .page-description {
-    font-size: 1rem;
-    color: var(--color-fg-muted);
-    margin: 0;
-    max-width: 480px;
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.25rem;
-  }
-
-  @media (max-width: 768px) {
-    .main {
-      padding: 2rem 1.25rem 4rem;
-    }
-
-    .page-header {
-      margin-bottom: 3rem;
-    }
-
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
